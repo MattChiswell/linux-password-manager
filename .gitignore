@@ -1,0 +1,10 @@
+# ---- Backups ---- #
+*.bak
+
+# ---- Log Files ---- #
+*.log
+
+# ---- OS / Editor Junk ---- #
+.DS_Store
+.vscode
+*.swp
