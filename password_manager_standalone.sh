@@ -94,18 +94,16 @@ pm_version_info() {
 # --- FUNCTION: pm_die [msg:str].. --- #
 pm_die() {
   [[ $# -eq 0 ]] && exit 1
-  local fatal msg reset
-  fatal=${PM_COLOURS[fatal]}
-  reset=${PM_COLOURS[reset]}
+  local msg
   for msg in "$@"; do
     printf '[%bfatal%b] %s\n' \
-      "$fatal" \
-      "$reset" \
+      "${PM_COLOURS[fatal]}" \
+      "${PM_COLOURS[reset]}" \
       "$msg"
   done
   printf '[%bfatal%b] %s\n' \
-  "$fatal" \
-  "$reset" \
+  "${PM_COLOURS[fatal]}" \
+  "${PM_COLOURS[reset]}" \
   "aborting"
   exit 1
 }
@@ -113,13 +111,11 @@ pm_die() {
 # --- FUNCTION: pm_error [msg:str].. --- #
 pm_error() {
   [[ $# -eq 0 ]] && return 0
-  local msg red reset
-  red=${PM_COLOURS[red]}
-  reset=${PM_COLOURS[reset]}
+  local msg
   for msg in "$@"; do
     printf '[%berror%b] %s\n' \
-      "$red" \
-      "$reset" \
+      "${PM_COLOURS[red]}" \
+      "${PM_COLOURS[reset]}" \
       "$msg"
   done
 }
@@ -127,13 +123,11 @@ pm_error() {
 # --- FUNCTION: pm_warn [msg:str].. --- #
 pm_warn() {
   [[ $# -eq 0 ]] && return 0
-  local msg reset yellow
-  yellow=${PM_COLOURS[yellow]}
-  reset=${PM_COLOURS[reset]}
+  local msg
   for msg in "$@"; do
     printf '[%bwarn%b]  %s\n' \
-      "$yellow" \
-      "$reset" \
+      "${PM_COLOURS[yellow]}" \
+      "${PM_COLOURS[reset]}" \
       "$msg"
   done
 }
@@ -141,13 +135,11 @@ pm_warn() {
 # --- FUNCTION: pm_info [msg:str].. --- #
 pm_info() {
   [[ $# -eq 0 ]] && return 0
-  local msg reset white
-  white=${PM_COLOURS[white]}
-  reset=${PM_COLOURS[reset]}
+  local msg
   for msg in "$@"; do
     printf '[%binfo%b]  %s\n' \
-      "$white" \
-      "$reset" \
+      "${PM_COLOURS[white]}" \
+      "${PM_COLOURS[reset]}" \
       "$msg"
   done
 }
