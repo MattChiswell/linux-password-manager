@@ -24,7 +24,7 @@ declare -A PM_CMD_USAGE=()
 declare -a PM_GPG_RECIPIENTS=()
 
 declare -r PM_VAR_EDITOR=${EDITOR:-vi}
-declare -r PM_VAR_VERSION=1.0.0
+declare -r PM_VAR_VERSION=1.0.1
 declare -r PM_VAR_SCRIPT_NAME=${0##*/}
 declare -r PM_VAR_SCRIPT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 declare -r PM_VAR_KEYCHAIN_ROOT_DIR=$HOME/.pm-keychain
